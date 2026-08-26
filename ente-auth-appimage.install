@@ -1,0 +1,8 @@
+post_install() {
+    echo "Ente Auth AppImage has been installed."
+    echo "Run 'enteauth' to start the application."
+}
+
+post_upgrade() {
+    echo "Run 'enteauth' to start the application."
+}

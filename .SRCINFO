@@ -1,0 +1,26 @@
+pkgbase = ente-auth-appimage
+	pkgdesc = Open source 2FA authenticator, with end-to-end encrypted backups (AppImage)
+	pkgver = 4.4.25
+	pkgrel = 1
+	url = https://ente.io/auth/
+	install = ente-auth-appimage.install
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	depends = at-spi2-core
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = libsecret
+	depends = libsodium
+	depends = webkit2gtk
+	depends = zenity
+	depends = xdg-user-dirs
+	optdepends = gnome-keyring: credential storage
+	provides = ente-auth
+	conflicts = ente-auth
+	conflicts = ente-auth-bin
+	options = !strip
+	options = !emptydirs
+	source_x86_64 = https://github.com/ente-io/ente/releases/download/auth-v4.4.25/ente-auth-v4.4.25-x86_64.AppImage
+	sha256sums_x86_64 = c85f4a9a75e8b97a54f99a7f6db4307275b42f6465d76515354fe42231e12b85
+
+pkgname = ente-auth-appimage
