@@ -12,8 +12,8 @@ depends=(
     'libayatana-appindicator'
     'libsecret'
     'libsodium'
-    'webkit2gtk'
-    'zenity'
+    # 'webkit2gtk'
+    # 'zenity'
     'xdg-user-dirs'
 )
 optdepends=('gnome-keyring: credential storage')
@@ -35,9 +35,19 @@ package() {
     # Install the extracted AppDir contents
     cp -a squashfs-root/usr "${pkgdir}/usr"
 
+    # Install the main binary from the AppImage root
+    install -Dm755 squashfs-root/enteauth "${pkgdir}/usr/share/enteauth/enteauth"
+
+    # Install Flutter plugins alongside the binary (RUNPATH is $ORIGIN/lib)
+    install -dm755 "${pkgdir}/usr/share/enteauth/lib"
+    cp -a squashfs-root/lib/*.so* "${pkgdir}/usr/share/enteauth/lib/"
+
+    # Install Flutter runtime data (ICU, assets) alongside the binary
+    cp -a squashfs-root/data "${pkgdir}/usr/share/enteauth/data"
+
     # Remove bundled libraries that conflict with system libs
     if [[ -d "${pkgdir}/usr/lib" ]]; then
-        rm -f "${pkgdir}/usr/lib"/*.so
+        rm -f "${pkgdir}/usr/lib"/*.so "${pkgdir}/usr/lib"/*.so.*
         rm -rf "${pkgdir}/usr/lib/cef"
     fi
 
@@ -47,9 +57,7 @@ package() {
             "${pkgdir}/usr/share/applications/enteauth.desktop"
     fi
 
-    # Create /usr/bin symlink if not already present
-    if [[ ! -f "${pkgdir}/usr/bin/enteauth" ]] && [[ -f "${pkgdir}/usr/share/enteauth/enteauth" ]]; then
-        install -dm755 "${pkgdir}/usr/bin"
-        ln -s /usr/share/enteauth/enteauth "${pkgdir}/usr/bin/enteauth"
-    fi
+    # Create /usr/bin symlink
+    install -dm755 "${pkgdir}/usr/bin"
+    ln -s /usr/share/enteauth/enteauth "${pkgdir}/usr/bin/enteauth"
 }
