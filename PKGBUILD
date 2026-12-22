@@ -1,6 +1,6 @@
 # Maintainer: ente-auth-appimage
 pkgname=ente-auth-appimage
-pkgver=4.4.25
+pkgver=4.4.27
 pkgrel=1
 pkgdesc='Open source 2FA authenticator, with end-to-end encrypted backups (AppImage)'
 arch=('x86_64')
@@ -24,7 +24,7 @@ install=ente-auth-appimage.install
 source_x86_64=(
     "https://github.com/ente-io/ente/releases/download/auth-v${pkgver}/ente-auth-v${pkgver}-x86_64.AppImage"
 )
-sha256sums_x86_64=('c85f4a9a75e8b97a54f99a7f6db4307275b42f6465d76515354fe42231e12b85')
+sha256sums_x86_64=('3e0d8518211944cb837f680153e4db28079399c85bbc6f26a0b4ea3771806b62')
 
 prepare() {
     chmod +x "ente-auth-v${pkgver}-x86_64.AppImage"

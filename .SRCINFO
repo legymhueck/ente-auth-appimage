@@ -1,6 +1,6 @@
 pkgbase = ente-auth-appimage
 	pkgdesc = Open source 2FA authenticator, with end-to-end encrypted backups (AppImage)
-	pkgver = 4.4.25
+	pkgver = 4.4.27
 	pkgrel = 1
 	url = https://ente.io/auth/
 	install = ente-auth-appimage.install
@@ -18,7 +18,7 @@ pkgbase = ente-auth-appimage
 	conflicts = ente-auth-bin
 	options = !strip
 	options = !emptydirs
-	source_x86_64 = https://github.com/ente-io/ente/releases/download/auth-v4.4.25/ente-auth-v4.4.25-x86_64.AppImage
-	sha256sums_x86_64 = c85f4a9a75e8b97a54f99a7f6db4307275b42f6465d76515354fe42231e12b85
+	source_x86_64 = https://github.com/ente-io/ente/releases/download/auth-v4.4.27/ente-auth-v4.4.27-x86_64.AppImage
+	sha256sums_x86_64 = 3e0d8518211944cb837f680153e4db28079399c85bbc6f26a0b4ea3771806b62
 
 pkgname = ente-auth-appimage
